@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 
 const Greeting = ({ startAdventure }) => {
-  // Set the birthday date (replace with her actual birthday)
-  const birthday = new Date("2025-01-28T00:00:00"); // Set to her birthday at midnight
   const [timeLeft, setTimeLeft] = useState("");
 
   useEffect(() => {
+    // Move 'birthday' initialization inside useEffect
+    const birthday = new Date("2025-01-28T00:00:00");
+
     const interval = setInterval(() => {
       const now = new Date();
       const timeRemaining = birthday - now;
@@ -22,7 +23,7 @@ const Greeting = ({ startAdventure }) => {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [birthday, startAdventure]);
+  }, [startAdventure]); // Only re-run effect if startAdventure changes
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-r from-yellow-400 to-pink-500">
