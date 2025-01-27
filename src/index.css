@@ -1,0 +1,222 @@
+/* Global Styles */
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #3a7bd5, #3a6073); /* Blue to purple gradient */
+  color: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  margin: 20px 0;
+  color: #ffffff;
+}
+
+p {
+  font-size: 1.2rem;
+  color: #dcdcdc;
+  margin: 10px 0;
+}
+
+/* Global Button Styling */
+button {
+  background-color: #5cb85c;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #4cae4c;
+  transform: translateY(-2px);
+}
+
+button:active {
+  background-color: #449d44;
+  transform: translateY(0);
+}
+
+.container {
+  padding: 20px;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 500px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.card h2 {
+  color: #ffffff;
+  font-size: 1.8rem;
+}
+
+.card p {
+  color: #dcdcdc;
+  font-size: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+input[type="text"], input[type="password"], textarea {
+  width: calc(100% - 40px);
+  max-width: 400px;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #ffffff88;
+}
+
+input:focus, textarea:focus {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+footer {
+  margin-top: auto;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #5cb85c;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card, button, input, textarea {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Make sure the modal appears above other content */
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px; /* Set a fixed width */
+  max-height: 500px; /* Set a fixed max height */
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Ensure the button stays at the bottom */
+  animation: fadeIn 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+/* Modal Header */
+.modal-content h2 {
+  font-size: 1.8rem;
+  color: #e6006c; /* Pink color for the header */
+  margin-bottom: 20px;
+}
+
+/* Modal Body (message text) */
+.modal-message {
+  font-size: 1.2rem;
+  color: black; /* Change text color to black */
+  line-height: 1.6;
+  overflow-y: auto; /* Allow scrolling if content overflows */
+  flex-grow: 1; /* Take up available space between header and button */
+  margin-bottom: 20px;
+}
+
+/* Button Styling for Close */
+.modal-content button {
+  background-color: #e6006c; /* Pink color */
+  color: white;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 20px;
+}
+
+/* Button hover effect */
+.modal-content button:hover {
+  background-color: #b50056;
+  transform: translateY(-2px);
+}
+
+/* Button active state */
+.modal-content button:active {
+  background-color: #a5004a;
+  transform: translateY(0);
+}
+
+.black-text {
+  color: black;
+}
