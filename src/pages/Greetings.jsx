@@ -4,35 +4,35 @@ const Greeting = ({ startAdventure }) => {
   const [timeLeft, setTimeLeft] = useState("");
 
   useEffect(() => {
-    // Move 'birthday' initialization inside useEffect
-    const birthday = new Date("2025-01-28T00:00:00");
+    // Set the countdown time to 15 seconds
+    const countdownTime = 15 * 1000; // 5 seconds in milliseconds
 
     const interval = setInterval(() => {
       const now = new Date();
-      const timeRemaining = birthday - now;
+      const timeRemaining = countdownTime - (now - new Date().setSeconds(0));
 
       if (timeRemaining <= 0) {
         clearInterval(interval);
-        startAdventure(); // Start the adventure once the countdown reaches 0
+        startAdventure(); // Start the adventure after 5 seconds
       } else {
-        const hours = Math.floor(timeRemaining / (1000 * 60 * 60));
-        const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
-        setTimeLeft(`${hours}h ${minutes}m ${seconds}s`);
+        const seconds = Math.floor(timeRemaining / 1000);
+        setTimeLeft(`${seconds}s`);
       }
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [startAdventure]); // Only re-run effect if startAdventure changes
+  }, [startAdventure]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-r from-yellow-400 to-pink-500">
-      <h1 className="text-4xl font-bold text-white">🎉 Happy Birthday, Love! 🎉</h1>
-      <p className="text-white mt-4 text-lg">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-r from-yellow-400 to-pink-500 p-4">
+      <h1 className="text-3xl sm:text-4xl font-bold text-white">🎉 Happy Birthday, Love! 🎉</h1>
+      <p className="text-white mt-4 text-base sm:text-lg text-center">
         Ready for a special birthday adventure?
       </p>
       {timeLeft ? (
-        <p className="text-white mt-4 text-lg">Time remaining: {timeLeft}</p>
+        <p className="text-white mt-4 text-lg sm:text-xl font-semibold text-center">
+          Time remaining: {timeLeft}
+        </p>
       ) : (
         <button
           className="mt-6 bg-white text-pink-500 px-6 py-3 rounded-lg font-bold hover:bg-gray-200"

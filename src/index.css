@@ -9,6 +9,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  padding: 10px; /* Add some padding for mobile */
 }
 
 h1, h2, h3 {
@@ -20,28 +21,6 @@ p {
   font-size: 1.2rem;
   color: #dcdcdc;
   margin: 10px 0;
-}
-
-/* Global Button Styling */
-button {
-  background-color: #5cb85c;
-  color: #fff;
-  border: none;
-  padding: 10px 20px;
-  font-size: 1rem;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-button:hover {
-  background-color: #4cae4c;
-  transform: translateY(-2px);
-}
-
-button:active {
-  background-color: #449d44;
-  transform: translateY(0);
 }
 
 .container {
@@ -99,6 +78,29 @@ input:focus, textarea:focus {
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
+/* Button Styling */
+button {
+  background-color: #5cb85c;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #4cae4c;
+  transform: translateY(-2px);
+}
+
+button:active {
+  background-color: #449d44;
+  transform: translateY(0);
+}
+
+/* Footer */
 footer {
   margin-top: auto;
   padding: 10px;
@@ -114,6 +116,70 @@ footer a {
 
 footer a:hover {
   text-decoration: underline;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+  max-height: 500px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: fadeIn 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+.modal-content h2 {
+  font-size: 1.8rem;
+  color: #e6006c;
+  margin-bottom: 20px;
+}
+
+.modal-message {
+  font-size: 1.2rem;
+  color: black;
+  line-height: 1.6;
+  overflow-y: auto;
+  flex-grow: 1;
+  margin-bottom: 20px;
+}
+
+.modal-content button {
+  background-color: #e6006c;
+  color: white;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 20px;
+}
+
+.modal-content button:hover {
+  background-color: #b50056;
+  transform: translateY(-2px);
+}
+
+.modal-content button:active {
+  background-color: #a5004a;
+  transform: translateY(0);
 }
 
 /* Animations */
@@ -146,77 +212,21 @@ footer a:hover {
   .grid {
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   }
+
+  .modal-content {
+    width: 90%; /* Make modal width responsive */
+    max-width: 400px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .container {
+    padding: 10px; /* Reduce container padding for smaller screens */
+  }
 }
 
-/* Modal Overlay */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black background */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000; /* Make sure the modal appears above other content */
-}
-
-/* Modal Content */
-.modal-content {
-  background-color: #ffffff;
-  padding: 20px;
-  border-radius: 10px;
-  width: 400px; /* Set a fixed width */
-  max-height: 500px; /* Set a fixed max height */
-  text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between; /* Ensure the button stays at the bottom */
-  animation: fadeIn 0.3s ease-in-out;
-  overflow: hidden;
-}
-
-/* Modal Header */
-.modal-content h2 {
-  font-size: 1.8rem;
-  color: #e6006c; /* Pink color for the header */
-  margin-bottom: 20px;
-}
-
-/* Modal Body (message text) */
-.modal-message {
-  font-size: 1.2rem;
-  color: black; /* Change text color to black */
-  line-height: 1.6;
-  overflow-y: auto; /* Allow scrolling if content overflows */
-  flex-grow: 1; /* Take up available space between header and button */
-  margin-bottom: 20px;
-}
-
-/* Button Styling for Close */
-.modal-content button {
-  background-color: #e6006c; /* Pink color */
-  color: white;
-  padding: 12px 20px;
-  font-size: 1rem;
-  border-radius: 5px;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-  margin-top: 20px;
-}
-
-/* Button hover effect */
-.modal-content button:hover {
-  background-color: #b50056;
-  transform: translateY(-2px);
-}
-
-/* Button active state */
-.modal-content button:active {
-  background-color: #a5004a;
-  transform: translateY(0);
-}
-
-.black-text {
+.blacktext {
   color: black;
 }

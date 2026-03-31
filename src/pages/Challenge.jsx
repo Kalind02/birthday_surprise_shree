@@ -24,18 +24,18 @@ const Challenge = ({ question, onSolve }) => {
   };
 
   return (
-    <div className="min-h-screen bg-blue-100 flex flex-col items-center justify-center text-center">
-      <h2 className="text-2xl font-bold">{question.text}</h2>
+    <div className="min-h-screen bg-blue-100 flex flex-col items-center justify-center text-center p-4">
+      <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">{question.text}</h2>
       <input
         type="text"
-        className="mt-4 p-2 border rounded-md w-64 text-center"
+        className="mt-4 p-2 border rounded-md w-full sm:w-64 text-center"
         value={answer}
         onChange={(e) => setAnswer(e.target.value)}
         placeholder="Your answer here"
       />
       {hint && <p className="text-yellow-500 mt-4">{hint}</p>} {/* Display hint if available */}
       <button
-        className="mt-4 bg-pink-500 text-white px-4 py-2 rounded-md"
+        className="mt-4 bg-pink-500 text-white px-6 py-3 rounded-md w-full sm:w-auto hover:bg-pink-600 transition"
         onClick={handleSubmit}
       >
         Submit
